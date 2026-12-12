@@ -2727,7 +2727,13 @@ document.addEventListener('click', function(e){
   }
   if(act==='settings'){ openSettings(); return; }
   if(act==='privacy-policy'){ openSheet('隐私政策与免责声明', '<div class="privacy-doc">'+privacyBody()+'</div>'); return; }
-  if(act==='about'){ openSheet('关于账本匣', '<div class="privacy-doc">'+aboutBody()+'</div>'); return; }
+  if(act==='about'){
+    openSheet('关于账本匣', '<div class="privacy-doc">'+aboutBody()+'</div>');
+    // 从设置页进来时面板可能保留上次的滚动位置，这里回到顶部
+    var ab=document.getElementById('sheetBody');
+    if(ab) ab.scrollTop=0;
+    return;
+  }
   if(act==='copy-about'){
     var cv=el.dataset.v||'';
     try{ if(window.Android&&Android.copy){ Android.copy(cv); toast('已复制：'+cv); return; } }catch(e){}
